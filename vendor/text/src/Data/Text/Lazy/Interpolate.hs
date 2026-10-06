@@ -10,6 +10,6 @@ import Data.String.Experimental as X hiding (interpolateFinalize)
 import qualified Data.String.Experimental as S
 import Data.Text.Lazy (LazyText)
 
-interpolateFinalize :: (forall s. (IsString s, Monoid s) => s) -> LazyText
+interpolateFinalize :: S.InterpolateBuilder -> LazyText
 interpolateFinalize x = fromString (S.interpolateFinalize x)
 {-# INLINE interpolateFinalize #-}

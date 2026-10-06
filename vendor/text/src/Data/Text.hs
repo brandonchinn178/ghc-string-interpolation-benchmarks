@@ -226,26 +226,27 @@ import Data.String (IsString)
 import qualified Data.Text.Lazy as L
 import qualified Data.Text.Lazy.Builder as B
 import qualified Data.Text.Lazy.Builder.Int as B
+import qualified Data.String.Interpolate.Class.Experimental as I
 import qualified Data.String.Interpolate.Default.Experimental as I
 import qualified Prelude
 
 {-# RULES
 "TEXT interpolateFinalize/Builder" [2]
-    forall (x :: forall s. (IsString s, Monoid s) => s).
-    B.fromString (I.interpolateFinalize x) = x @B.Builder
+    forall (x :: I.InterpolateBuilder).
+    B.fromString (I.interpolateFinalize x) = (I.unInterpolateBuilder x) @B.Builder
 "TEXT interpolateFinalize/LazyText"
-    forall (x :: forall s. (IsString s, Monoid s) => s).
-    L.pack (I.interpolateFinalize x) = B.toLazyText (x @B.Builder)
+    forall (x :: I.InterpolateBuilder).
+    L.pack (I.interpolateFinalize x) = B.toLazyText ((I.unInterpolateBuilder x) @B.Builder)
 "TEXT interpolateFinalize/Text"
-    forall (x :: forall s. (IsString s, Monoid s) => s).
-    pack (I.interpolateFinalize x) = L.toStrict (B.toLazyText (x @B.Builder))
+    forall (x :: I.InterpolateBuilder).
+    pack (I.interpolateFinalize x) = L.toStrict (B.toLazyText ((I.unInterpolateBuilder x) @B.Builder))
 
-"TEXT interpolateValue Text -> Builder"
-    I.interpolateValue = B.fromText
-"TEXT interpolateValue LazyText -> Builder"
-    I.interpolateValue = B.fromLazyText
-"TEXT interpolateValue Builder -> Builder"
-    I.interpolateValue = Prelude.id @B.Builder
-"TEXT interpolateValue Int -> Builder"
-    I.interpolateValue = B.decimal @Int
+"TEXT interpolateValueAt Text -> Builder"
+    I.interpolateValueAt = B.fromText
+"TEXT interpolateValueAt LazyText -> Builder"
+    I.interpolateValueAt = B.fromLazyText
+"TEXT interpolateValueAt Builder -> Builder"
+    I.interpolateValueAt = Prelude.id @B.Builder
+"TEXT interpolateValueAt Int -> Builder"
+    I.interpolateValueAt = B.decimal @Int
 #-}
